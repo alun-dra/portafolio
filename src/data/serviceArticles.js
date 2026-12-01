@@ -239,6 +239,73 @@ export const serviceArticles = {
     ],
   },
 
+  'inteligencia-artificial': {
+    published: '2026-12-01',
+    updated: '2026-12-01',
+    sections: [
+      {
+        id: 'que-es',
+        heading: '¿Cómo puede usar la inteligencia artificial una empresa?',
+        paragraphs: [
+          'La inteligencia artificial generativa —modelos como los de OpenAI (ChatGPT) o Anthropic (Claude)— permite que un sistema entienda texto, responda en lenguaje natural, resuma documentos, clasifique información y tome decisiones simples. Para una empresa, el valor no está en usar un chat por separado, sino en integrar esa capacidad en sus procesos: en la atención de clientes, en el manejo de correos y documentos, y en las tareas que hoy se hacen a mano.',
+          'Eso es lo que hago: diseño y construyo chatbots, agentes de IA especializados y flujos automatizados con n8n que se conectan con las herramientas que ya usas, para que la IA trabaje dentro de tu operación y no al lado de ella.',
+        ],
+      },
+      {
+        id: 'chatbots',
+        heading: 'Chatbots con IA para atención de clientes',
+        paragraphs: [
+          'Un chatbot con inteligencia artificial conversa con tus clientes en lenguaje natural, a cualquier hora, en tu sitio web o por WhatsApp. A diferencia de los bots antiguos basados en menús rígidos, entiende preguntas escritas de muchas formas y responde con la información real de tu negocio: productos, precios, horarios, políticas o el estado de una solicitud.',
+          'Un buen chatbot no intenta resolverlo todo. Se configura con límites claros, registra cada conversación y deriva a una persona cuando el caso lo requiere, entregándole el contexto completo para que el cliente no tenga que repetir su problema.',
+        ],
+      },
+      {
+        id: 'agentes',
+        heading: 'Agentes de IA especializados',
+        paragraphs: [
+          'Un agente de IA va un paso más allá del chatbot: además de conversar, puede usar herramientas y ejecutar acciones. Cada agente tiene un rol específico y un conjunto de acciones permitidas, por ejemplo:',
+        ],
+        list: [
+          'Agente de ventas: califica prospectos, responde dudas comerciales y agenda reuniones.',
+          'Agente de soporte: resuelve consultas frecuentes, revisa el estado de pedidos o tickets y escala los casos complejos.',
+          'Agente administrativo: lee correos, facturas o formularios, extrae los datos y los registra en tus sistemas.',
+          'Agente de análisis: resume información, genera reportes y alerta sobre situaciones que requieren atención.',
+        ],
+      },
+      {
+        id: 'n8n',
+        heading: 'Automatización con n8n',
+        paragraphs: [
+          'n8n es una plataforma de automatización de flujos de trabajo que conecta cientos de aplicaciones, APIs, bases de datos y modelos de IA. Es la base sobre la que construyo la mayoría de los chatbots, agentes y automatizaciones: cada flujo define qué lo activa —un mensaje, un correo, un formulario, un horario o un evento en otro sistema— y qué pasos ejecuta después.',
+          'Una ventaja importante de n8n es que se puede instalar en un servidor propio, lo que mantiene los datos de la empresa bajo su control. Y cuando un flujo necesita lógica más compleja, lo complemento con código a medida en Python o Node.js. Algunos ejemplos de lo que se puede automatizar:',
+        ],
+        list: [
+          'Responder y clasificar mensajes de WhatsApp, correo o formularios web.',
+          'Registrar prospectos y conversaciones en un CRM o en Google Sheets.',
+          'Leer documentos o correos y extraer datos con IA para cargarlos en otro sistema.',
+          'Enviar notificaciones, recordatorios y reportes automáticos.',
+          'Sincronizar información entre aplicaciones que no se comunican entre sí.',
+        ],
+      },
+      {
+        id: 'como-lo-hago',
+        heading: 'Cómo implemento un chatbot o agente de IA',
+        steps: [
+          ['Identifico el caso de uso', 'Reviso qué tareas consumen más tiempo o qué consultas se repiten más, y elijo un primer caso con impacto claro y medible.'],
+          ['Preparo la información', 'Reúno los documentos, preguntas frecuentes y datos que el chatbot o agente necesita, y defino qué puede responder y qué no.'],
+          ['Construyo los flujos', 'Desarrollo el agente y sus flujos en n8n, conectados a tus canales (web, WhatsApp, correo) y a tus sistemas.'],
+          ['Pruebo y ajusto', 'Lo pruebo con conversaciones reales, corrijo respuestas, ajusto las reglas de derivación y dejo registros para revisar su desempeño en el tiempo.'],
+        ],
+      },
+      {
+        id: 'cuando',
+        heading: '¿Cuándo conviene implementar IA en tu empresa?',
+        paragraphs: ['Un chatbot, un agente o una automatización con IA suelen dar resultados rápidos cuando:'],
+        signals: true,
+      },
+    ],
+  },
+
   'infraestructura-y-devops': {
     published: '2026-12-01',
     updated: '2026-12-01',

@@ -14,6 +14,7 @@ const projectTypes = [
   'Sistema interno',
   'API / Integración',
   'Automatización',
+  'IA / Chatbot',
   'Infraestructura',
   'App móvil',
   'Arquitectura',

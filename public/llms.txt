@@ -13,6 +13,7 @@ Contacto: https://alvarovillalobos.cl/contacto/ (formulario o WhatsApp)
 - [Desarrollo web a medida](https://alvarovillalobos.cl/servicios/desarrollo-web/): plataformas web, sistemas internos, dashboards y paneles administrativos.
 - [APIs e integraciones](https://alvarovillalobos.cl/servicios/apis-e-integraciones/): APIs REST con Django, FastAPI, Go y Node.js; integración de sistemas.
 - [Automatización de procesos](https://alvarovillalobos.cl/servicios/automatizacion-de-procesos/): flujos de aprobación, reportes automáticos y sincronización de datos.
+- [Inteligencia artificial y chatbots](https://alvarovillalobos.cl/servicios/inteligencia-artificial/): chatbots con IA, agentes especializados y automatización con n8n, integrados con WhatsApp y otros sistemas.
 - [Infraestructura y DevOps](https://alvarovillalobos.cl/servicios/infraestructura-y-devops/): Docker, Linux, Nginx, CI/CD, Cloudflare, SSL y dominios.
 - [Aplicaciones móviles](https://alvarovillalobos.cl/servicios/aplicaciones-moviles/): apps Android e iOS con Flutter.
 - [Consultoría tecnológica](https://alvarovillalobos.cl/servicios/consultoria-tecnologica/): evaluación técnica, QA, documentación, soporte y mantención.
@@ -25,6 +26,7 @@ Contacto: https://alvarovillalobos.cl/contacto/ (formulario o WhatsApp)
 - Arquitectura de software: diseño de arquitectura técnica, definición de stack, modelado de datos, seguridad, escalabilidad y mantenibilidad.
 - Desarrollo web y plataformas digitales: sistemas administrativos, dashboards, paneles de gestión y aplicaciones con React, Angular y TypeScript.
 - Backend, APIs e integraciones: APIs REST con Django, FastAPI, Go y Node.js; integraciones externas y automatización de procesos.
+- Inteligencia artificial: chatbots con IA para web y WhatsApp, agentes especializados (ventas, soporte, tareas administrativas) y flujos automatizados con n8n.
 - Infraestructura, deploy y DevOps: Docker, Linux, Nginx, Gunicorn, Cloudflare, SSL, dominios y CI/CD.
 - Aplicaciones móviles: Flutter para Android e iOS, publicación en App Store y Google Play.
 - Consultoría: arquitectura, QA, documentación técnica, soporte y mantención.
@@ -47,4 +49,4 @@ Contacto: https://alvarovillalobos.cl/contacto/ (formulario o WhatsApp)
 
 ## Tecnologías
 
-React, Angular, Vue, TypeScript, JavaScript, Python, Django, FastAPI, Go, Node.js, PostgreSQL, MySQL, MongoDB, Oracle, PL/SQL, SQL Server, Docker, Linux, Nginx, Gunicorn, Cloudflare, CI/CD, Flutter.
+React, Angular, Vue, TypeScript, JavaScript, Python, Django, FastAPI, Go, Node.js, PostgreSQL, MySQL, MongoDB, Oracle, PL/SQL, SQL Server, Docker, Linux, Nginx, Gunicorn, Cloudflare, CI/CD, Flutter, n8n, OpenAI, Claude.

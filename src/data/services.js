@@ -218,6 +218,65 @@ export const services = [
     topic: 'automatización de procesos',
   },
   {
+    slug: 'inteligencia-artificial',
+    title: 'Inteligencia Artificial y Chatbots',
+    metaTitle: 'Chatbots con IA y Automatización n8n | Álvaro Villalobos',
+    metaDescription:
+      'Desarrollo de chatbots con IA, agentes especializados y flujos automatizados con n8n para empresas en Chile. Integración con WhatsApp, CRM, correo y tus sistemas.',
+    heading: 'Inteligencia artificial para empresas: chatbots, agentes y automatización con n8n',
+    lead:
+      'Creo chatbots, agentes de IA especializados y flujos automatizados con n8n que atienden clientes, responden consultas, procesan información y ejecutan tareas conectados a las herramientas que tu empresa ya usa.',
+    summary:
+      'Desarrollo chatbots con IA, agentes especializados y flujos con n8n que atienden consultas, procesan información y ejecutan tareas conectados a tus sistemas.',
+    highlights: [
+      'Chatbots con IA',
+      'Agentes especializados',
+      'Flujos con n8n',
+      'Integración con WhatsApp y sistemas',
+    ],
+    signals: [
+      'Respondes las mismas preguntas de clientes una y otra vez por WhatsApp, correo o web.',
+      'Pierdes oportunidades porque nadie alcanza a contestar fuera de horario.',
+      'Tu equipo pasa horas copiando datos de correos, formularios o documentos a otros sistemas.',
+      'Quieres usar IA en tu empresa pero no sabes por dónde empezar ni qué conviene.',
+      'Ya automatizas tareas simples y necesitas flujos que entiendan texto y tomen decisiones.',
+    ],
+    includes: [
+      ['Chatbots con IA', 'Asistentes que conversan en lenguaje natural en tu sitio web, WhatsApp u otros canales, con la información de tu negocio.'],
+      ['Agentes especializados', 'Agentes de IA con un rol definido —ventas, soporte, agendamiento o análisis— que usan herramientas y consultan tus sistemas.'],
+      ['Flujos con n8n', 'Workflows que conectan aplicaciones, APIs y bases de datos para que la información fluya sola entre ellas.'],
+      ['Base de conocimiento', 'Respuestas basadas en tus documentos, catálogos y preguntas frecuentes, no en información inventada.'],
+      ['Integraciones', 'Conexión con WhatsApp, correo, Google Workspace, CRM, planillas, bases de datos y APIs propias.'],
+      ['Derivación a personas', 'Reglas para traspasar la conversación a tu equipo cuando el caso lo requiere, con el contexto completo.'],
+    ],
+    technologies: ['n8n', 'OpenAI', 'Claude', 'WhatsApp', 'Python', 'FastAPI', 'Node.js', 'PostgreSQL', 'Docker'],
+    relatedProjects: [],
+    faqs: [
+      {
+        question: '¿Qué es n8n y por qué lo uso?',
+        answer:
+          'n8n es una plataforma de automatización que conecta aplicaciones, APIs y modelos de IA mediante flujos visuales. Permite construir automatizaciones y agentes de forma rápida, se puede instalar en tu propio servidor para mantener el control de los datos y, cuando se necesita, se complementa con código a medida.',
+      },
+      {
+        question: '¿El chatbot puede responder con la información de mi empresa?',
+        answer:
+          'Sí. El chatbot se configura con tus documentos, catálogo, precios, horarios y preguntas frecuentes, y se le indican límites claros sobre lo que puede y no puede responder. Cuando no sabe algo o el caso es delicado, deriva la conversación a una persona.',
+      },
+      {
+        question: '¿Se puede conectar con WhatsApp?',
+        answer:
+          'Sí. El chatbot o agente puede atender por WhatsApp, además del sitio web, correo u otros canales, y registrar cada conversación o solicitud en tus sistemas, como un CRM o una planilla.',
+      },
+      {
+        question: '¿Qué diferencia hay entre un chatbot y un agente de IA?',
+        answer:
+          'Un chatbot conversa y responde preguntas. Un agente, además, puede ejecutar acciones: consultar un sistema, agendar una reunión, crear un registro, enviar un correo o derivar una tarea, siguiendo las reglas que se le definen.',
+      },
+    ],
+    contactType: 'IA / Chatbot',
+    topic: 'un chatbot o automatización con inteligencia artificial',
+  },
+  {
     slug: 'infraestructura-y-devops',
     title: 'Infraestructura, Deploy y DevOps',
     metaTitle: 'Infraestructura, Deploy y DevOps en Chile | Álvaro Villalobos',
