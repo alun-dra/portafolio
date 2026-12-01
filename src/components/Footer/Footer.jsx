@@ -1,46 +1,20 @@
 // src/components/Footer/Footer.jsx
-import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
-import { MdOutlineMail } from 'react-icons/md'
+import { mainNav } from '../../data/navigation'
+import { servicePath, services } from '../../data/services'
+import { getSocialLinks } from '../../lib/socialLinks'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
-
-  const email = import.meta.env.VITE_CONTACT_EMAIL
-  const linkedin = import.meta.env.VITE_LINKEDIN_URL
-  const github = import.meta.env.VITE_GITHUB_URL
-  const whatsapp = import.meta.env.VITE_WHATSAPP_URL
-
-  const socialLinks = [
-    {
-      label: 'Correo profesional',
-      href: email ? `mailto:${email}` : null,
-      icon: <MdOutlineMail size={24} />,
-    },
-    {
-      label: 'LinkedIn',
-      href: linkedin || null,
-      icon: <FaLinkedinIn size={20} />,
-    },
-    {
-      label: 'GitHub',
-      href: github || null,
-      icon: <FaGithub size={21} />,
-    },
-    {
-      label: 'WhatsApp',
-      href: whatsapp || null,
-      icon: <FaWhatsapp size={22} />,
-    },
-  ].filter((item) => item.href)
+  const socialLinks = getSocialLinks()
 
   return (
     <footer className="border-t border-slate-200 bg-[#f7f5f0]">
       <div className="mx-auto max-w-7xl px-5 py-16 md:px-6">
-        <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.8fr_1fr]">
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-slate-950">
+            <p className="text-3xl font-bold tracking-tight text-slate-950">
               Álvaro <span className="text-[#9b7a38]">Villalobos</span>
-            </h2>
+            </p>
 
             <p className="mt-5 max-w-xl leading-relaxed text-slate-600">
               Arquitecto de software y desarrollador full stack en Chile.
@@ -55,36 +29,50 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-slate-900">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-slate-900">
+              Servicios
+            </h2>
+
+            <nav
+              className="flex flex-col gap-3 text-slate-600"
+              aria-label="Servicios"
+            >
+              {services.map((service) => (
+                <a
+                  key={service.slug}
+                  href={servicePath(service)}
+                  className="transition hover:text-slate-950"
+                >
+                  {service.title}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div>
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-slate-900">
               Navegación
-            </h3>
+            </h2>
 
             <nav
               className="flex flex-col gap-3 text-slate-600"
               aria-label="Navegación del sitio"
             >
-              <a href="#home" className="transition hover:text-slate-950">
+              <a href="/" className="transition hover:text-slate-950">
                 Inicio
               </a>
-              <a href="#services" className="transition hover:text-slate-950">
-                Servicios
-              </a>
-              <a href="#technologies" className="transition hover:text-slate-950">
-                Tecnologías
-              </a>
-              <a href="#projects" className="transition hover:text-slate-950">
-                Proyectos
-              </a>
-              <a href="#contact" className="transition hover:text-slate-950">
-                Contacto
-              </a>
+              {mainNav.map(([label, href]) => (
+                <a key={href} href={href} className="transition hover:text-slate-950">
+                  {label}
+                </a>
+              ))}
             </nav>
           </div>
 
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-slate-900">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-slate-900">
               Redes y contacto
-            </h3>
+            </h2>
 
             <div className="flex flex-wrap gap-3">
               {socialLinks.map((item) => {
@@ -118,7 +106,7 @@ export default function Footer() {
         <div className="my-10 border-t border-slate-200" />
 
         <div className="flex flex-col gap-4 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
-          <p>© {currentYear} Álvaro Villalobos. Todos los derechos reservados.</p>
+          <p suppressHydrationWarning>© {currentYear} Álvaro Villalobos. Todos los derechos reservados.</p>
 
           <p>Arquitectura de Software · Desarrollo Web · Soluciones Digitales</p>
         </div>

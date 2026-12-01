@@ -1,57 +1,7 @@
 // src/components/Services/Services.jsx
+import { servicePath, services } from '../../data/services'
 
 export default function Services() {
-  const services = [
-    {
-      number: '01',
-      title: 'Arquitectura de Software',
-      description:
-        'Diseño la estructura técnica de sistemas web, APIs, bases de datos, integraciones e infraestructura para que tu solución pueda crecer sin volverse difícil de mantener.',
-      items: [
-        'Diseño de arquitectura técnica',
-        'Definición de stack tecnológico',
-        'Modelado de datos',
-        'Seguridad, escalabilidad y mantenibilidad',
-      ],
-    },
-    {
-      number: '02',
-      title: 'Desarrollo Web y Plataformas Digitales',
-      description:
-        'Construyo plataformas web modernas, sistemas internos, dashboards, paneles administrativos y soluciones digitales a medida para empresas y equipos de trabajo.',
-      items: [
-        'React, Angular y TypeScript',
-        'Sistemas administrativos',
-        'Dashboards y paneles de gestión',
-        'Experiencias responsive',
-      ],
-    },
-    {
-      number: '03',
-      title: 'Backend, APIs e Integraciones',
-      description:
-        'Desarrollo APIs robustas, servicios backend, integraciones con sistemas externos y procesos automatizados para conectar datos, usuarios y operaciones.',
-      items: [
-        'Django, FastAPI, Go y Node.js',
-        'APIs REST',
-        'Integraciones externas',
-        'Automatización de procesos',
-      ],
-    },
-    {
-      number: '04',
-      title: 'Infraestructura, Deploy y DevOps',
-      description:
-        'Implemento entornos de producción, servidores, despliegues, Docker, Nginx, Linux, dominios, SSL y configuración necesaria para operar sistemas reales.',
-      items: [
-        'Docker y Linux',
-        'Nginx, Gunicorn y servidores',
-        'Deploy en producción',
-        'Cloudflare, SSL y dominios',
-      ],
-    },
-  ]
-
   return (
     <section
       id="services"
@@ -84,45 +34,67 @@ export default function Services() {
                 solución y construyendo una base técnica sólida.
               </p>
             </div>
+
+            <a
+              href="/servicios/"
+              className="mt-8 inline-block border border-slate-950 px-6 py-3 font-semibold text-slate-950 transition hover:bg-slate-950 hover:text-white"
+            >
+              Ver todos los servicios
+            </a>
           </div>
 
-          <div className="divide-y divide-slate-200 border-y border-slate-200">
-            {services.map((service) => (
-              <article
-                key={service.number}
-                className="grid gap-6 py-9 md:grid-cols-[90px_1fr] md:py-10"
-              >
-                <div>
-                  <span className="text-3xl font-bold text-[#c6a15b]">
-                    {service.number}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-2xl font-bold tracking-tight md:text-3xl">
-                    {service.title}
-                  </h3>
-
-                  <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">
-                    {service.description}
-                  </p>
-
-                  <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                    {service.items.map((item) => (
-                      <li
-                        key={item}
-                        className="border border-slate-200 bg-[#f7f5f0] px-4 py-3 text-sm font-medium text-slate-700"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ServiceList />
         </div>
       </div>
     </section>
+  )
+}
+
+export function ServiceList({ items = services }) {
+  return (
+    <div className="divide-y divide-slate-200 border-y border-slate-200">
+      {items.map((service, index) => (
+        <article
+          key={service.slug}
+          className="grid gap-6 py-9 md:grid-cols-[90px_1fr] md:py-10"
+        >
+          <div>
+            <span className="text-3xl font-bold text-[#c6a15b]">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-bold tracking-tight md:text-3xl">
+              <a href={servicePath(service)} className="transition hover:text-[#9b7a38]">
+                {service.title}
+              </a>
+            </h3>
+
+            <p className="mt-4 max-w-3xl leading-relaxed text-slate-600">
+              {service.summary}
+            </p>
+
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {service.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="border border-slate-200 bg-[#f7f5f0] px-4 py-3 text-sm font-medium text-slate-700"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={servicePath(service)}
+              className="mt-6 inline-block text-sm font-semibold text-slate-950 underline decoration-[#c6a15b] decoration-2 underline-offset-4 transition hover:text-[#9b7a38]"
+            >
+              Conocer el servicio de {service.title.toLowerCase()} →
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
   )
 }

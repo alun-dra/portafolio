@@ -1,54 +1,62 @@
 // src/components/Contact/Contact.jsx
-import { useState } from 'react'
-import { FaGithub, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
-import { MdOutlineMail } from 'react-icons/md'
+import { useEffect, useRef, useState } from 'react'
+import { FaWhatsapp } from 'react-icons/fa'
+import { getSocialLinks } from '../../lib/socialLinks'
+import {
+  formMessage,
+  isWhatsappEnabled,
+  topicMessage,
+  whatsappLink,
+} from '../../lib/whatsapp'
 
-export default function Contact() {
+const projectTypes = [
+  'Plataforma web',
+  'Sistema interno',
+  'API / Integración',
+  'Automatización',
+  'Infraestructura',
+  'App móvil',
+  'Arquitectura',
+  'Consultoría',
+  'Soporte',
+]
+
+export default function Contact({ defaultTypes = [], whatsappTopic }) {
+  const formRef = useRef(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const [selectedTypes, setSelectedTypes] = useState([])
+  const [selectedTypes, setSelectedTypes] = useState(defaultTypes)
   const [isSending, setIsSending] = useState(false)
   const [feedback, setFeedback] = useState(null)
 
   const email = import.meta.env.VITE_CONTACT_EMAIL
-  const linkedin = import.meta.env.VITE_LINKEDIN_URL
-  const github = import.meta.env.VITE_GITHUB_URL
-  const whatsapp = import.meta.env.VITE_WHATSAPP_URL
-
   const formAction = email ? `https://formsubmit.co/ajax/${email}` : '#'
+  const socialLinks = getSocialLinks(topicMessage(whatsappTopic))
 
-  const socialLinks = [
-    {
-      label: 'Correo profesional',
-      href: email ? `mailto:${email}` : null,
-      icon: <MdOutlineMail size={24} />,
-    },
-    {
-      label: 'LinkedIn',
-      href: linkedin || null,
-      icon: <FaLinkedinIn size={20} />,
-    },
-    {
-      label: 'GitHub',
-      href: github || null,
-      icon: <FaGithub size={21} />,
-    },
-    {
-      label: 'WhatsApp',
-      href: whatsapp || null,
-      icon: <FaWhatsapp size={22} />,
-    },
-  ].filter((item) => item.href)
+  // Envía lo escrito en el formulario como un mensaje de WhatsApp ordenado.
+  const sendByWhatsapp = () => {
+    const form = formRef.current
+    const nameInput = form.elements.namedItem('Nombre')
+    const messageInput = form.elements.namedItem('Mensaje')
 
-  const projectTypes = [
-    'Plataforma web',
-    'Sistema interno',
-    'API / Integración',
-    'Automatización',
-    'Infraestructura',
-    'Arquitectura',
-    'Consultoría',
-    'Soporte',
-  ]
+    for (const input of [nameInput, messageInput]) {
+      if (!input.value.trim()) {
+        input.reportValidity()
+        return
+      }
+    }
+
+    const link = whatsappLink(
+      formMessage({
+        name: nameInput.value.trim(),
+        company: form.elements.namedItem('Empresa u organización').value.trim(),
+        types: selectedTypes,
+        budget: form.elements.namedItem('Presupuesto estimado').value,
+        message: messageInput.value.trim(),
+      }),
+    )
+
+    window.open(link, '_blank', 'noopener,noreferrer')
+  }
 
   const toggleProjectType = (type) => {
     setSelectedTypes((current) =>
@@ -57,6 +65,20 @@ export default function Contact() {
         : [...current, type]
     )
   }
+
+  useEffect(() => {
+    if (!isModalOpen && !feedback) return
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsModalOpen(false)
+        setFeedback(null)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isModalOpen, feedback])
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -201,6 +223,7 @@ export default function Contact() {
         </div>
 
         <form
+          ref={formRef}
           onSubmit={handleSubmit}
           className="bg-[#f7f5f0] p-5 text-slate-950 shadow-2xl"
         >
@@ -229,6 +252,7 @@ export default function Contact() {
                 <input
                   id="name"
                   name="Nombre"
+                  autoComplete="name"
                   type="text"
                   required
                   className="w-full border border-slate-300 bg-white px-4 py-2.5 outline-none focus:border-slate-950"
@@ -242,6 +266,7 @@ export default function Contact() {
                 <input
                   id="company"
                   name="Empresa u organización"
+                  autoComplete="organization"
                   type="text"
                   className="w-full border border-slate-300 bg-white px-4 py-2.5 outline-none focus:border-slate-950"
                 />
@@ -255,6 +280,7 @@ export default function Contact() {
               <input
                 id="email"
                 name="Correo electrónico"
+                autoComplete="email"
                 type="email"
                 required
                 className="w-full border border-slate-300 bg-white px-4 py-2.5 outline-none focus:border-slate-950"
@@ -317,30 +343,50 @@ export default function Contact() {
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={!email || isSending}
-              className="bg-slate-950 px-7 py-3.5 font-bold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
-            >
-              {isSending ? 'Enviando mensaje...' : 'Enviar solicitud de diagnóstico'}
-            </button>
+            <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+              <button
+                type="submit"
+                disabled={!email || isSending}
+                className="bg-slate-950 px-7 py-3.5 font-bold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+              >
+                {isSending ? 'Enviando mensaje...' : 'Enviar solicitud de diagnóstico'}
+              </button>
+
+              {isWhatsappEnabled && (
+                <button
+                  type="button"
+                  onClick={sendByWhatsapp}
+                  className="flex items-center justify-center gap-2 border border-[#1ebe5b] bg-white px-5 py-3.5 font-bold text-slate-950 transition hover:bg-[#25D366] hover:text-white"
+                >
+                  <FaWhatsapp size={20} aria-hidden="true" />
+                  Enviar por WhatsApp
+                </button>
+              )}
+            </div>
 
             <p className="text-sm leading-relaxed text-slate-500">
               Responderé personalmente para evaluar alcance y próximos pasos.
+              {isWhatsappEnabled &&
+                ' Por WhatsApp solo necesitas tu nombre y el mensaje.'}
             </p>
           </div>
         </form>
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 px-5">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 px-5"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-types-title"
+        >
           <div className="w-full max-w-xl bg-[#f7f5f0] p-6 text-slate-950 shadow-2xl">
             <div className="flex items-start justify-between gap-6">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9b7a38]">
                   Tipo de necesidad
                 </p>
-                <h3 className="mt-2 text-2xl font-bold">
+                <h3 id="project-types-title" className="mt-2 text-2xl font-bold">
                   Selecciona una o más opciones
                 </h3>
               </div>
@@ -394,13 +440,18 @@ export default function Contact() {
       )}
 
       {feedback && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 px-5">
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/70 px-5"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="feedback-title"
+        >
           <div className="w-full max-w-md bg-[#f7f5f0] p-7 text-slate-950 shadow-2xl">
             <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#9b7a38]">
               {feedback.type === 'success' ? 'Solicitud enviada' : 'Aviso'}
             </p>
 
-            <h3 className="mt-3 text-2xl font-bold">
+            <h3 id="feedback-title" className="mt-3 text-2xl font-bold">
               {feedback.title}
             </h3>
 
@@ -411,6 +462,7 @@ export default function Contact() {
             <button
               type="button"
               onClick={() => setFeedback(null)}
+              autoFocus
               className="mt-6 w-full bg-slate-950 px-5 py-3 font-semibold text-white"
             >
               Entendido

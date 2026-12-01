@@ -1,13 +1,7 @@
 // src/components/Hero/Hero.jsx
+import { processSteps } from '../../data/process'
 
 export default function Hero() {
-  const valueItems = [
-    ['Diagnóstico', 'Analizo procesos, requerimientos y objetivos del negocio antes de definir una solución tecnológica.'],
-    ['Arquitectura', 'Diseño la estructura del sistema: frontend, backend, datos, integraciones, seguridad e infraestructura.'],
-    ['Desarrollo', 'Construyo plataformas web, APIs, sistemas internos y automatizaciones con foco en calidad y mantenibilidad.'],
-    ['Producción', 'Realizo despliegue, configuración, documentación técnica y acompañamiento posterior a la entrega.'],
-  ]
-
   return (
     <section
       id="home"
@@ -25,17 +19,16 @@ export default function Hero() {
             Arquitectura de Software · Desarrollo Web · Consultoría Tecnológica
           </p>
 
-          <h1
-            id="hero-title"
-            className="text-5xl font-bold leading-none tracking-tight md:text-6xl lg:text-[46px] xl:text-7xl"
-          >
-            Álvaro Villalobos
-          </h1>
+          <h1 id="hero-title">
+            <span className="block text-5xl font-bold leading-none tracking-tight md:text-6xl lg:text-[46px] xl:text-7xl">
+              Álvaro Villalobos
+            </span>
 
-          <h2 className="mt-4 text-3xl font-semibold leading-tight md:text-4xl lg:text-[30px] xl:text-5xl">
-            Arquitecto de software y desarrollador full stack para soluciones
-            digitales a medida.
-          </h2>
+            <span className="mt-4 block text-3xl font-semibold leading-tight md:text-4xl lg:text-[30px] xl:text-5xl">
+              Arquitecto de software y desarrollador full stack en Chile para
+              soluciones digitales a medida.
+            </span>
+          </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 lg:text-[15px] xl:text-lg">
             Diseño y desarrollo sistemas web, APIs, plataformas empresariales,
@@ -95,7 +88,7 @@ export default function Hero() {
             </div>
 
             <div className="divide-y divide-slate-200">
-              {valueItems.map(([title, text]) => (
+              {processSteps.map(([title, text]) => (
                 <div
                   key={title}
                   className="grid gap-3 p-3.5 md:grid-cols-[120px_1fr] xl:p-5"

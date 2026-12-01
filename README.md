@@ -1,16 +1,34 @@
-# React + Vite
+# alvarovillalobos.cl
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio profesional de Álvaro Villalobos — React 19 + Vite + Tailwind CSS 4, servido con Nginx en Docker (Railway + Cloudflare).
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Build
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+`npm run build` hace tres pasos:
 
-## Expanding the ESLint configuration
+1. `vite build`: bundle del cliente en `dist/`.
+2. `vite build --ssr src/entry-server.jsx`: bundle para el servidor en `dist-ssr/`.
+3. `node scripts/prerender.js`: genera un HTML por cada ruta de `src/routes.js` (`dist/<ruta>/index.html`) con su title, description, canonical y JSON-LD, y crea `dist/sitemap.xml`. Así Google y los crawlers de IA, que no ejecutan JavaScript, leen todo el contenido.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Variables de entorno (build)
+
+| Variable | Uso |
+| --- | --- |
+| `VITE_CONTACT_EMAIL` | Destino del formulario (FormSubmit) y enlace de correo |
+| `VITE_LINKEDIN_URL` | Enlace de LinkedIn y `sameAs` en JSON-LD |
+| `VITE_GITHUB_URL` | Enlace de GitHub y `sameAs` en JSON-LD |
+| `VITE_WHATSAPP_NUMBER` | Número de WhatsApp con código de país, ej: `56912345678` (recomendado). También se acepta `VITE_WHATSAPP_URL` con un enlace wa.me |
+
+## SEO
+
+- Contenido SEO: `index.html` (meta tags), `src/seo/structuredData.js` (JSON-LD) y `src/data/faq.js` (FAQ visible + FAQPage).
+- Páginas: `src/routes.js` (rutas y metadatos) y `src/data/services.js` (contenido de cada servicio).
+- Archivos públicos: `public/robots.txt`, `public/llms.txt`, `public/og-image.jpg`. El sitemap se genera solo.
+- Al cambiar contenido importante, actualiza `CONTENT_UPDATED` en `src/routes.js`.

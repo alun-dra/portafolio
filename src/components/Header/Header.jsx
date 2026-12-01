@@ -1,23 +1,19 @@
 // src/components/Header/Header.jsx
 import { useState } from 'react'
+import { mainNav } from '../../data/navigation'
 
-export default function Header() {
+export default function Header({ currentPath }) {
   const [isOpen, setIsOpen] = useState(false)
 
-  const links = [
-    ['Servicios', '#services', 'Ir a servicios de desarrollo de software'],
-    ['Tecnologías', '#technologies', 'Ir a tecnologías utilizadas'],
-    ['Proyectos', '#projects', 'Ir a proyectos desarrollados'],
-    ['Contacto', '#contact', 'Ir a formulario de contacto'],
-  ]
+  const isActive = (href) =>
+    href !== '/' && !href.includes('#') && currentPath?.startsWith(href)
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full border-b border-slate-200/70 bg-[#f7f5f0]/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-6">
         <a
-          href="#home"
+          href="/"
           className="text-lg font-bold tracking-tight text-slate-950"
-          aria-label="Álvaro Villalobos, arquitecto de software"
         >
           Álvaro <span className="text-[#9b7a38]">Villalobos</span>
         </a>
@@ -26,12 +22,12 @@ export default function Header() {
           className="hidden items-center gap-8 text-sm font-medium text-slate-600 lg:flex"
           aria-label="Navegación principal"
         >
-          {links.map(([label, href, ariaLabel]) => (
+          {mainNav.map(([label, href]) => (
             <a
-              key={label}
+              key={href}
               href={href}
-              aria-label={ariaLabel}
-              className="transition hover:text-slate-950"
+              aria-current={isActive(href) ? 'page' : undefined}
+              className="transition hover:text-slate-950 aria-[current=page]:text-slate-950 aria-[current=page]:underline aria-[current=page]:underline-offset-8"
             >
               {label}
             </a>
@@ -40,9 +36,8 @@ export default function Header() {
 
         <div className="hidden lg:block">
           <a
-            href="#contact"
+            href="/contacto/"
             className="border border-slate-950 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-950 hover:text-white"
-            aria-label="Solicitar cotización de proyecto de software"
           >
             Cotizar
           </a>
@@ -69,11 +64,11 @@ export default function Header() {
           aria-label="Navegación móvil"
         >
           <div className="mx-auto flex max-w-7xl flex-col px-5 py-4">
-            {links.map(([label, href, ariaLabel]) => (
+            {mainNav.map(([label, href]) => (
               <a
-                key={label}
+                key={href}
                 href={href}
-                aria-label={ariaLabel}
+                aria-current={isActive(href) ? 'page' : undefined}
                 onClick={() => setIsOpen(false)}
                 className="border-b border-slate-200 py-4 text-sm font-semibold text-slate-700 transition hover:text-slate-950"
               >
@@ -82,10 +77,9 @@ export default function Header() {
             ))}
 
             <a
-              href="#contact"
+              href="/contacto/"
               onClick={() => setIsOpen(false)}
               className="mt-4 bg-slate-950 px-5 py-4 text-center text-sm font-semibold text-white"
-              aria-label="Solicitar cotización de desarrollo de software"
             >
               Cotizar proyecto
             </a>

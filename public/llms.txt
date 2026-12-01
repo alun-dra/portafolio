@@ -1,0 +1,50 @@
+# Álvaro Villalobos — Arquitecto de Software y Desarrollador Full Stack (Chile)
+
+> Álvaro Villalobos es arquitecto de software y desarrollador full stack en Chile. Diseña y desarrolla plataformas web, APIs, sistemas empresariales a medida, automatización de procesos e infraestructura cloud para empresas e instituciones que necesitan ordenar, escalar y profesionalizar sus operaciones.
+
+Sitio: https://alvarovillalobos.cl/
+Idioma: español (Chile)
+Contacto: https://alvarovillalobos.cl/contacto/ (formulario o WhatsApp)
+
+## Páginas
+
+- [Servicios](https://alvarovillalobos.cl/servicios/): listado de servicios de desarrollo de software.
+- [Arquitectura de software](https://alvarovillalobos.cl/servicios/arquitectura-de-software/): diseño técnico, stack, modelado de datos, seguridad y escalabilidad.
+- [Desarrollo web a medida](https://alvarovillalobos.cl/servicios/desarrollo-web/): plataformas web, sistemas internos, dashboards y paneles administrativos.
+- [APIs e integraciones](https://alvarovillalobos.cl/servicios/apis-e-integraciones/): APIs REST con Django, FastAPI, Go y Node.js; integración de sistemas.
+- [Automatización de procesos](https://alvarovillalobos.cl/servicios/automatizacion-de-procesos/): flujos de aprobación, reportes automáticos y sincronización de datos.
+- [Infraestructura y DevOps](https://alvarovillalobos.cl/servicios/infraestructura-y-devops/): Docker, Linux, Nginx, CI/CD, Cloudflare, SSL y dominios.
+- [Aplicaciones móviles](https://alvarovillalobos.cl/servicios/aplicaciones-moviles/): apps Android e iOS con Flutter.
+- [Consultoría tecnológica](https://alvarovillalobos.cl/servicios/consultoria-tecnologica/): evaluación técnica, QA, documentación, soporte y mantención.
+- [Proyectos](https://alvarovillalobos.cl/proyectos/): experiencia en proyectos UC y sector público.
+- [Sobre mí](https://alvarovillalobos.cl/sobre-mi/): trayectoria y forma de trabajo.
+- [Contacto](https://alvarovillalobos.cl/contacto/): formulario y WhatsApp para cotizar.
+
+## Servicios
+
+- Arquitectura de software: diseño de arquitectura técnica, definición de stack, modelado de datos, seguridad, escalabilidad y mantenibilidad.
+- Desarrollo web y plataformas digitales: sistemas administrativos, dashboards, paneles de gestión y aplicaciones con React, Angular y TypeScript.
+- Backend, APIs e integraciones: APIs REST con Django, FastAPI, Go y Node.js; integraciones externas y automatización de procesos.
+- Infraestructura, deploy y DevOps: Docker, Linux, Nginx, Gunicorn, Cloudflare, SSL, dominios y CI/CD.
+- Aplicaciones móviles: Flutter para Android e iOS, publicación en App Store y Google Play.
+- Consultoría: arquitectura, QA, documentación técnica, soporte y mantención.
+
+## Forma de trabajo
+
+1. Diagnóstico: análisis de procesos, requerimientos y objetivos del negocio.
+2. Arquitectura: diseño de frontend, backend, datos, integraciones, seguridad e infraestructura.
+3. Desarrollo: plataformas web, APIs, sistemas internos y automatizaciones con foco en calidad.
+4. Producción: despliegue, configuración, documentación técnica y acompañamiento posterior.
+
+## Experiencia
+
+- Ciencia Abierta UC (Pontificia Universidad Católica de Chile): https://cienciaabierta.uc.cl/ — React, Angular, Django REST Framework, PostgreSQL.
+- Beta Bibliotecas UC: https://beta.bibliotecas.uc.cl/ — Angular, APIs, UX/UI.
+- Sistemas internos Bibliotecas UC — Angular, Vue 3, React, Next.js, Django REST Framework, Go, Laravel, Docker, GitLab CI/CD, Azure.
+- Superintendencia del Medio Ambiente (Chile) — desarrollo full stack con Vue 3, Nuxt, Django REST Framework, Node.js, Java, SQL Server.
+- Superintendencia de Salud (Chile) — backend, APIs y automatización de flujos con Django REST Framework, PostgreSQL y Camunda.
+- Escuela Militar de Chile — desarrollo full stack con Vue 3, PL/SQL, Oracle, PHP y CodeIgniter.
+
+## Tecnologías
+
+React, Angular, Vue, TypeScript, JavaScript, Python, Django, FastAPI, Go, Node.js, PostgreSQL, MySQL, MongoDB, Oracle, PL/SQL, SQL Server, Docker, Linux, Nginx, Gunicorn, Cloudflare, CI/CD, Flutter.
