@@ -20,7 +20,7 @@ export const routes = [
     pageType: 'WebPage',
     title: 'Álvaro Villalobos | Arquitecto de Software en Chile',
     description:
-      'Arquitecto de software y desarrollador full stack en Chile. Desarrollo plataformas web, APIs, sistemas a medida, automatización de procesos e infraestructura cloud.',
+      'Arquitecto de software y desarrollador full stack en Chile. Plataformas web, APIs, sistemas a medida, chatbots con IA, automatización e infraestructura cloud.',
     breadcrumbs: [],
   },
   {
@@ -29,7 +29,7 @@ export const routes = [
     pageType: 'CollectionPage',
     title: 'Servicios de Desarrollo de Software en Chile | Álvaro Villalobos',
     description:
-      'Arquitectura de software, desarrollo web a medida, APIs e integraciones, automatización de procesos, DevOps, apps móviles y consultoría tecnológica en Chile.',
+      'Arquitectura de software, desarrollo web, APIs, automatización, chatbots con IA, DevOps, apps móviles y consultoría tecnológica para empresas en Chile.',
     breadcrumbs: [servicesCrumb],
   },
   ...services.map((service) => ({

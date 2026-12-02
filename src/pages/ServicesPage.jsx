@@ -11,7 +11,7 @@ export default function ServicesPage({ route }) {
         breadcrumbs={route.breadcrumbs}
         eyebrow="Servicios"
         title="Servicios de desarrollo de software en Chile"
-        lead="Arquitectura de software, desarrollo web a medida, APIs, automatización de procesos, infraestructura, apps móviles y consultoría tecnológica para empresas e instituciones."
+        lead="Arquitectura de software, desarrollo web a medida, APIs, automatización de procesos, inteligencia artificial, infraestructura, apps móviles y consultoría tecnológica para empresas e instituciones."
       />
 
       <section aria-labelledby="services-list-title" className="bg-white text-slate-950">

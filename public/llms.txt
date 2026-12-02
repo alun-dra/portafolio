@@ -1,6 +1,6 @@
 # Álvaro Villalobos — Arquitecto de Software y Desarrollador Full Stack (Chile)
 
-> Álvaro Villalobos es arquitecto de software y desarrollador full stack en Chile. Diseña y desarrolla plataformas web, APIs, sistemas empresariales a medida, automatización de procesos e infraestructura cloud para empresas e instituciones que necesitan ordenar, escalar y profesionalizar sus operaciones.
+> Álvaro Villalobos es arquitecto de software y desarrollador full stack en Chile. Diseña y desarrolla plataformas web, APIs, sistemas empresariales a medida, chatbots y agentes de IA, automatización de procesos e infraestructura cloud para empresas e instituciones que necesitan ordenar, escalar y profesionalizar sus operaciones.
 
 Sitio: https://alvarovillalobos.cl/
 Idioma: español (Chile)

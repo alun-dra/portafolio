@@ -28,7 +28,7 @@ function siteNodes() {
       image: IMAGE,
       jobTitle: 'Arquitecto de Software y Desarrollador Full Stack',
       description:
-        'Arquitecto de software y desarrollador full stack en Chile. Diseña y desarrolla plataformas web, APIs, sistemas empresariales, automatización de procesos e infraestructura cloud.',
+        'Arquitecto de software y desarrollador full stack en Chile. Diseña y desarrolla plataformas web, APIs, sistemas empresariales, chatbots y agentes de IA, automatización de procesos e infraestructura cloud.',
       address: { '@type': 'PostalAddress', addressCountry: 'CL' },
       knowsLanguage: ['es'],
       knowsAbout: [
@@ -64,7 +64,7 @@ function siteNodes() {
       url: absolute('/'),
       image: IMAGE,
       description:
-        'Arquitectura de software, desarrollo web a medida, APIs e integraciones, automatización de procesos, infraestructura y consultoría tecnológica para empresas e instituciones en Chile.',
+        'Arquitectura de software, desarrollo web a medida, APIs e integraciones, automatización de procesos, chatbots y agentes de IA, infraestructura y consultoría tecnológica para empresas e instituciones en Chile.',
       founder: { '@id': PERSON_ID },
       areaServed: { '@type': 'Country', name: 'Chile' },
       address: { '@type': 'PostalAddress', addressCountry: 'CL' },

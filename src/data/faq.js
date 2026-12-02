@@ -9,7 +9,7 @@ export const faqs = [
   {
     question: '¿Qué servicios de desarrollo de software ofreces en Chile?',
     answer:
-      'Ofrezco arquitectura de software, desarrollo web de plataformas y sistemas internos, desarrollo de APIs e integraciones, automatización de procesos, infraestructura y DevOps (Docker, Linux, Nginx, Cloudflare), aplicaciones móviles con Flutter, y consultoría técnica, QA y documentación.',
+      'Ofrezco arquitectura de software, desarrollo web de plataformas y sistemas internos, desarrollo de APIs e integraciones, automatización de procesos, chatbots y agentes de IA con n8n, infraestructura y DevOps (Docker, Linux, Nginx, Cloudflare), aplicaciones móviles con Flutter, y consultoría técnica, QA y documentación.',
   },
   {
     question: '¿Con qué tecnologías trabajas?',

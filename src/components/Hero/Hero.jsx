@@ -31,7 +31,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 lg:text-[15px] xl:text-lg">
-            Diseño y desarrollo sistemas web, APIs, plataformas empresariales,
+            Diseño y desarrollo sistemas web, APIs, plataformas empresariales, chatbots con IA,
             automatización de procesos e infraestructura cloud para empresas en
             Chile que necesitan ordenar, escalar y profesionalizar sus operaciones.
           </p>
